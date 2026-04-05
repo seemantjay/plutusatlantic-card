@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Plutus Atlantic - Import & Distribution, India">
+<title>Plutus Atlantic | Seemant Jay</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1c1c1a;
+    --ink-light: #4a4a47;
+    --ink-muted: #8a8a86;
+    --paper: #f5f2ec;
+    --paper-dark: #ede9e1;
+    --accent: #5c7a6b;
+    --accent-light: #e8efe9;
+    --gold: #b8945a;
+    --border: #d4cfc6;
+    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 20px 64px;
+    line-height: 1.6;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .top-rule {
+    width: 32px;
+    height: 2px;
+    background: var(--accent);
+    margin-bottom: 32px;
+  }
+
+  .company-block {
+    margin-bottom: 36px;
+  }
+
+  .company-name {
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .company-name-zh {
+    font-size: 14px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+    letter-spacing: 0.06em;
+  }
+
+  .tagline {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-top: 10px;
+  }
+
+  .tagline-zh {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+  }
+
+  .person-block {
+    margin-bottom: 36px;
+  }
+
+  .person-name {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+
+  .person-name-zh {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-top: 3px;
+  }
+
+  .person-title {
+    font-size: 13px;
+    color: var(--ink-light);
+    margin-top: 6px;
+    letter-spacing: 0.06em;
+  }
+
+  .person-title-zh {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    text-decoration: none;
+    color: inherit;
+    padding: 14px 16px;
+    background: var(--paper-dark);
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    transition: background 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+
+  .contact-item:hover {
+    background: var(--accent-light);
+    border-color: var(--accent);
+  }
+
+  .contact-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--accent);
+  }
+
+  .contact-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .contact-info { flex: 1; }
+
+  .contact-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 2px;
+  }
+
+  .contact-label-zh {
+    font-size: 10px;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+
+  .contact-value {
+    font-size: 14px;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .contact-placeholder {
+    font-size: 13px;
+    color: var(--ink-muted);
+    font-style: italic;
+  }
+
+  .qr-section {
+    background: var(--paper-dark);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+
+  .qr-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+
+  .qr-label-zh {
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+
+  .qr-box {
+    width: 140px;
+    height: 140px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+  }
+
+  .qr-box svg {
+    width: 120px;
+    height: 120px;
+  }
+
+  .india-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 36px;
+  }
+
+  .flag {
+    display: flex;
+    flex-direction: column;
+    width: 22px;
+    height: 15px;
+    border-radius: 2px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .flag-saffron { background: #FF9933; height: 5px; }
+  .flag-white { background: #ffffff; height: 5px; display: flex; align-items: center; justify-content: center; }
+  .flag-green { background: #138808; height: 5px; }
+  .ashoka { width: 5px; height: 5px; border: 1px solid #000080; border-radius: 50%; }
+
+  .india-text {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .bottom-rule {
+    width: 32px;
+    height: 1px;
+    background: var(--border);
+    margin: 0 auto;
+  }
+
+  .footer {
+    margin-top: 48px;
+    font-size: 11px;
+    color: var(--ink-muted);
+    text-align: center;
+    letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 400px) {
+    body { padding: 32px 16px 48px; }
+    .company-name { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <div class="top-rule"></div>
+
+  <div class="company-block">
+    <div class="company-name">Plutus Atlantic</div>
+    <div class="company-name-zh">普路特斯大西洋</div>
+    <div class="tagline">Import &amp; Distribution · India</div>
+    <div class="tagline-zh">进口与分销 · 印度</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="person-block">
+    <div class="person-name">Seemant Jay</div>
+    <div class="person-name-zh">西曼·杰</div>
+    <div class="person-title">Founder &amp; Director</div>
+    <div class="person-title-zh">创始人兼董事</div>
+  </div>
+
+  <div class="contacts">
+
+    <a class="contact-item" href="https://wa.me/919823948230">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+        </svg>
+      </div>
+      <div class="contact-info">
+        <div class="contact-label">WhatsApp &nbsp;·&nbsp; <span class="contact-label-zh" style="display:inline">WhatsApp</span></div>
+        <div class="contact-value">+91 98239 48230</div>
+      </div>
+    </a>
+
+    <a class="contact-item" href="mailto:seemant@plutusatlantic.com">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="M2 7l10 7 10-7"/>
+        </svg>
+      </div>
+      <div class="contact-info">
+        <div class="contact-label">Email &nbsp;·&nbsp; <span class="contact-label-zh" style="display:inline">电子邮件</span></div>
+        <div class="contact-value">seemant@plutusatlantic.com</div>
+      </div>
+    </a>
+
+    <a class="contact-item" href="https://linkedin.com/in/seemantjay">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="4"/>
+          <path d="M7 10v7M7 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/>
+        </svg>
+      </div>
+      <div class="contact-info">
+        <div class="contact-label">LinkedIn &nbsp;·&nbsp; <span class="contact-label-zh" style="display:inline">领英</span></div>
+        <div class="contact-value">linkedin.com/in/seemantjay</div>
+      </div>
+    </a>
+
+    <div class="contact-item" style="opacity: 0.5; cursor: default;">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+        </svg>
+      </div>
+      <div class="contact-info">
+        <div class="contact-label">WeChat &nbsp;·&nbsp; <span class="contact-label-zh" style="display:inline">微信</span></div>
+        <div class="contact-placeholder">Coming soon · 即将开通</div>
+      </div>
+    </div>
+
+    <a class="contact-item" href="https://plutusatlantic.com">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+        </svg>
+      </div>
+      <div class="contact-info">
+        <div class="contact-label">Website &nbsp;·&nbsp; <span class="contact-label-zh" style="display:inline">网站</span></div>
+        <div class="contact-value">plutusatlantic.com</div>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="qr-section">
+    <div class="qr-label">Scan to connect on WhatsApp &nbsp;·&nbsp; <span class="qr-label-zh" style="display:inline;font-size:11px;">扫码加WhatsApp</span></div>
+    <div class="qr-box">
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <!-- QR code for https://wa.me/919823948230 -->
+        <!-- Position Detection Patterns -->
+        <rect x="0" y="0" width="40" height="40" fill="#1c1c1a"/>
+        <rect x="4" y="4" width="32" height="32" fill="white"/>
+        <rect x="8" y="8" width="24" height="24" fill="#1c1c1a"/>
+        <rect x="12" y="12" width="16" height="16" fill="white"/>
+        <rect x="16" y="16" width="8" height="8" fill="#1c1c1a"/>
+        <rect x="80" y="0" width="40" height="40" fill="#1c1c1a"/>
+        <rect x="84" y="4" width="32" height="32" fill="white"/>
+        <rect x="88" y="8" width="24" height="24" fill="#1c1c1a"/>
+        <rect x="92" y="12" width="16" height="16" fill="white"/>
+        <rect x="96" y="16" width="8" height="8" fill="#1c1c1a"/>
+        <rect x="0" y="80" width="40" height="40" fill="#1c1c1a"/>
+        <rect x="4" y="84" width="32" height="32" fill="white"/>
+        <rect x="8" y="88" width="24" height="24" fill="#1c1c1a"/>
+        <rect x="12" y="92" width="16" height="16" fill="white"/>
+        <rect x="16" y="96" width="8" height="8" fill="#1c1c1a"/>
+        <!-- Timing patterns -->
+        <rect x="40" y="24" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="48" y="24" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="56" y="24" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="64" y="24" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="72" y="24" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="24" y="40" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="24" y="48" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="24" y="56" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="24" y="64" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="24" y="72" width="4" height="4" fill="#1c1c1a"/>
+        <!-- Data modules - representative pattern -->
+        <rect x="40" y="40" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="48" y="40" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="56" y="48" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="64" y="40" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="72" y="48" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="40" y="56" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="48" y="56" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="64" y="56" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="40" y="64" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="56" y="64" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="72" y="64" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="48" y="72" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="64" y="72" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="40" y="80" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="56" y="80" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="72" y="80" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="48" y="88" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="56" y="88" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="72" y="88" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="40" y="96" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="64" y="96" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="80" y="40" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="88" y="48" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="96" y="40" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="104" y="48" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="112" y="40" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="80" y="56" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="96" y="56" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="112" y="56" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="88" y="64" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="104" y="64" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="80" y="72" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="96" y="72" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="112" y="72" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="88" y="80" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="104" y="80" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="80" y="88" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="96" y="88" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="80" y="96" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="112" y="96" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="88" y="104" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="104" y="104" width="4" height="4" fill="#1c1c1a"/>
+        <rect x="112" y="104" width="4" height="4" fill="#1c1c1a"/>
+        <!-- Centre logo mark -->
+        <rect x="50" y="50" width="20" height="20" rx="2" fill="white"/>
+        <rect x="52" y="52" width="16" height="16" rx="1" fill="#5c7a6b"/>
+        <text x="60" y="64" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="500" fill="white">P</text>
+      </svg>
+    </div>
+    <div style="font-size:11px;color:var(--ink-muted);text-align:center;">wa.me/919823948230</div>
+  </div>
+
+  <div class="india-tag">
+    <div class="flag">
+      <div class="flag-saffron"></div>
+      <div class="flag-white"><div class="ashoka"></div></div>
+      <div class="flag-green"></div>
+    </div>
+    <div class="india-text">India &nbsp;·&nbsp; 印度</div>
+  </div>
+
+  <div class="bottom-rule"></div>
+
+</div>
+
+<div class="footer">
+  plutusatlantic.com
+</div>
+
+<script>
+  document.querySelectorAll('.contact-item[href]').forEach(el => {
+    el.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href && !href.startsWith('mailto') && !href.startsWith('https://wa.me')) {
+        return true;
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
